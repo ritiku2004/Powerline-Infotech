@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (isValid) {
-                const mailTo = 'kuber@powerlineinfotech.com';
+                const mailTo = 'sales@powerlineinfotech.com,support@powerlineinfotech.com';
                 const subject = encodeURIComponent(`New Inquiry from ${name.value.trim()}`);
                 
                 let bodyText = `Name: ${name.value.trim()}\n`;

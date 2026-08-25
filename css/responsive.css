@@ -116,6 +116,11 @@
         text-align: center;
     }
 
+    /* Map */
+    .map-section iframe {
+        height: 300px;
+    }
+
     /* Disable 3D tilt on touch */
     .service-card,
     .feature-card {
@@ -221,6 +226,9 @@
     }
     .stat-number {
         font-size: 2rem;
+    }
+    .map-section iframe {
+        height: 250px;
     }
 }
 

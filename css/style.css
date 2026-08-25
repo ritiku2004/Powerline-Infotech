@@ -3,11 +3,11 @@
    ========================================================================== */
 :root {
     /* Color Palette */
-    --color-navy: #0A192F;
-    --color-navy-dark: #060F1D;
-    --color-blue-royal: #0F52BA;
-    --color-blue-bright: #2563EB;
-    --color-blue-light: #EFF6FF;
+    --color-navy: #1E3A8A;
+    --color-navy-dark: #172554;
+    --color-blue-royal: #1D4ED8;
+    --color-blue-bright: #F97316;
+    --color-blue-light: #FFF7ED;
     --color-white: #FFFFFF;
     --color-gray-50: #F9FAFB;
     --color-gray-100: #F3F4F6;
@@ -15,14 +15,14 @@
     --color-gray-800: #1F2937;
 
     /* Extended Palette — Accents & Gradients */
-    --color-blue-glow: #3B82F6;
-    --color-indigo: #6366F1;
-    --color-cyan: #06B6D4;
+    --color-blue-glow: #FB923C;
+    --color-indigo: #2563EB;
+    --color-cyan: #F97316;
     --color-emerald: #10B981;
-    --gradient-primary: linear-gradient(135deg, #2563EB 0%, #6366F1 100%);
-    --gradient-glow: linear-gradient(135deg, rgba(37,99,235,0.15) 0%, rgba(99,102,241,0.08) 100%);
-    --gradient-border: linear-gradient(135deg, #2563EB, #6366F1, #06B6D4);
-    --gradient-dark: linear-gradient(135deg, #0A192F 0%, #0F2847 50%, #162D5A 100%);
+    --gradient-primary: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+    --gradient-glow: linear-gradient(135deg, rgba(249,115,22,0.15) 0%, rgba(234,88,12,0.08) 100%);
+    --gradient-border: linear-gradient(135deg, #F97316, #EA580C, #2563EB);
+    --gradient-dark: linear-gradient(135deg, #1E3A8A 0%, #172554 50%, #0F172A 100%);
 
     /* Typography */
     --font-main: 'Inter', sans-serif;
@@ -173,6 +173,41 @@ img {
 }
 
 /* ==========================================================================
+   Background Floating Icons
+   ========================================================================== */
+.bg-floating-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.float-icon {
+    position: absolute;
+    color: var(--color-navy);
+    opacity: 0.08;
+    animation: floatBgIcon 15s ease-in-out infinite;
+}
+
+.float-icon svg {
+    width: 250px;
+    height: 250px;
+}
+
+.float-icon.icon-1 { top: 10%; left: 5%; animation-delay: 0s; transform: rotate(-15deg); }
+.float-icon.icon-2 { top: 60%; right: 5%; animation-delay: -5s; transform: rotate(20deg); }
+.float-icon.icon-3 { bottom: 10%; left: 20%; animation-delay: -10s; transform: rotate(-10deg); }
+
+@keyframes floatBgIcon {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(15deg); }
+}
+
+/* ==========================================================================
    Header & Navigation — Glassmorphism
    ========================================================================== */
 .header {
@@ -317,8 +352,8 @@ img {
 .hero {
     position: relative;
     padding: var(--spacing-xl) 0;
-    background-color: var(--color-navy-dark);
-    color: var(--color-white);
+    background-color: var(--color-gray-50);
+    color: var(--color-navy);
     overflow: hidden;
     min-height: calc(100vh - 80px);
     display: flex;
@@ -346,7 +381,7 @@ img {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(6, 15, 29, 0.88) 0%, rgba(10, 25, 47, 0.78) 50%, rgba(15, 82, 186, 0.5) 100%);
+    background: rgba(255, 255, 255, 0.7);
     z-index: 2;
     pointer-events: none;
 }
@@ -414,23 +449,21 @@ img {
 }
 
 .hero .eyebrow {
-    color: #60A5FA;
-    background: rgba(37, 99, 235, 0.15);
+    color: var(--color-blue-bright);
+    background: rgba(249, 115, 22, 0.15);
     padding: 0.4rem 1.2rem;
     border-radius: 50px;
-    border: 1px solid rgba(96, 165, 250, 0.3);
+    border: 1px solid rgba(249, 115, 22, 0.2);
     font-size: 0.8rem;
     letter-spacing: 2px;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
 }
 
 .hero-title {
-    font-size: 4rem;
+    font-size: 3.5rem;
     font-weight: 800;
-    line-height: 1.1;
+    line-height: 1.15;
     margin-bottom: var(--spacing-md);
-    color: var(--color-white);
+    color: var(--color-navy);
     text-align: center;
     letter-spacing: -0.03em;
 }
@@ -439,11 +472,12 @@ img {
 
 .hero-description {
     font-size: 1.2rem;
-    color: rgba(226, 232, 240, 0.9);
+    color: var(--color-gray-800);
     margin-bottom: var(--spacing-md);
     line-height: 1.7;
     text-align: center;
     max-width: 680px;
+    font-weight: 500;
 }
 
 .hero-buttons {
@@ -455,19 +489,17 @@ img {
 }
 
 .btn-secondary-hero {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: var(--color-white);
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background-color: transparent;
+    color: var(--color-navy);
+    border: 2px solid var(--color-navy);
 }
 
 .btn-secondary-hero:hover {
-    background-color: var(--color-white);
-    color: var(--color-navy);
-    border-color: var(--color-white);
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    border-color: var(--color-navy);
     transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 30px rgba(10, 25, 47, 0.15);
 }
 
 /* Hero scroll indicator */
@@ -494,14 +526,15 @@ img {
     font-size: 0.75rem;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--color-navy);
+    font-weight: 600;
 }
 
 .scroll-arrow {
     width: 24px;
     height: 24px;
-    border-right: 2px solid rgba(255, 255, 255, 0.5);
-    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    border-right: 2px solid var(--color-navy);
+    border-bottom: 2px solid var(--color-navy);
     transform: rotate(45deg);
     animation: scrollBounce 2s ease-in-out infinite;
 }
@@ -678,7 +711,7 @@ img {
 
 .service-card:hover .service-icon {
     transform: translateY(-4px) scale(1.05);
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.15);
 }
 
 .service-icon svg {
@@ -730,8 +763,8 @@ img {
    Why Choose Us Section — Floating Glow Cards
    ========================================================================== */
 .why-choose {
-    background: var(--gradient-dark);
-    color: var(--color-gray-100);
+    background: var(--color-white);
+    color: var(--color-gray-800);
     position: relative;
     overflow: hidden;
 }
@@ -756,8 +789,8 @@ img {
 }
 
 .feature-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-gray-100);
     border-radius: var(--radius-md);
     padding: var(--spacing-md);
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -790,14 +823,14 @@ img {
 
 .feature-card:hover {
     transform: translateY(-8px);
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    background: var(--color-white);
+    box-shadow: var(--shadow-lg);
 }
 
 .feature-icon {
     color: var(--color-white);
     margin-bottom: var(--spacing-sm);
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(99, 102, 241, 0.15));
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.9), rgba(234, 88, 12, 0.8));
     width: 60px;
     height: 60px;
     display: flex;
@@ -810,19 +843,19 @@ img {
 
 .feature-card:hover .feature-icon {
     transform: scale(1.1) rotate(5deg);
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(99, 102, 241, 0.25));
-    box-shadow: 0 0 30px rgba(37, 99, 235, 0.2);
+    background: linear-gradient(135deg, rgba(249, 115, 22, 1), rgba(234, 88, 12, 0.9));
+    box-shadow: 0 0 30px rgba(249, 115, 22, 0.4);
 }
 
 .feature-title {
-    color: var(--color-white);
+    color: var(--color-navy);
     font-size: 1.2rem;
     font-weight: 700;
     margin-bottom: var(--spacing-xs);
 }
 
 .feature-text {
-    color: rgba(243, 244, 246, 0.7);
+    color: var(--color-gray-500);
     font-size: 0.95rem;
     line-height: 1.6;
 }
@@ -1186,12 +1219,12 @@ img {
     justify-content: center;
     flex-shrink: 0;
     transition: all 0.4s ease;
-    border: 1px solid rgba(37, 99, 235, 0.1);
+    border: 1px solid rgba(249, 115, 22, 0.1);
 }
 
 .info-item:hover .info-icon {
     transform: scale(1.05);
-    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.15);
 }
 
 .info-text {
@@ -1316,6 +1349,23 @@ img {
 .contact-form .btn-primary:active::after {
     width: 400px;
     height: 400px;
+}
+
+/* ==========================================================================
+   Map Section
+   ========================================================================== */
+.map-section {
+    width: 100%;
+    line-height: 0;
+    display: block;
+}
+
+.map-section iframe {
+    width: 100%;
+    height: 450px;
+    border: none;
+    filter: grayscale(10%) contrast(1.05); /* Slight filter to blend with theme */
+    display: block;
 }
 
 /* ==========================================================================
